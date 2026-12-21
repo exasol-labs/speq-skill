@@ -32,6 +32,7 @@
 | Manual test: <what was run> | ✅ <observed output, one line> |
 
 Code review: <n> findings, <n> fixed
+Reuse: <the Verdict table's Reuse row>
 ```
 
 ## Rules

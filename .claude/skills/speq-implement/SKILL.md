@@ -29,9 +29,10 @@ Read `specs/_plans/<plan-name>/plan.md` and `intent.md`. The spec deltas they re
 
 `specs/_plans/<plan-name>/tasks.md` is the task list. It exists to enable resume. Each task is a checkbox: `- [ ]` pending, `- [x]` done.
 
-1. If `tasks.md` is absent, write it: break the spec deltas, Dead Code Removal, and Verification in `plan.md` into tasks in implementation order. Each task is small enough to verify as one unit and traces to one of them.
-2. Work through the tasks in order. For each task: TDD per `/speq-code-guardrails`, then check it off in `tasks.md` (`- [ ]` → `- [x]`).
+1. If `tasks.md` is absent, write it: break the spec deltas, Dead Code Removal, Adjacent Code, and Verification in `plan.md` into tasks in implementation order. Each task is small enough to verify as one unit and traces to one of them.
+2. Work through the tasks in order. For each task: TDD per `/speq-code-guardrails`, then check it off in `tasks.md` (`- [ ]` → `- [x]`). When the task reuses or refactors an existing function, helper, or test fixture, name it after the task's checkbox line.
 3. Never check a task while a test it touches fails. If you cannot finish a task, leave it unchecked and report why.
+4. Follow `plan.md`'s `## Adjacent Code`. Restructuring existing code that it does not list → stop and ask the user. Reuse per `/speq-code-guardrails` and the TDD refactor step on code this plan adds need no ask.
 
 ### Phase 3: Code Review
 
@@ -75,7 +76,7 @@ Execute each step from plan's `## Verification > Manual Testing` against the bui
 
 ### Phase 5: Verification Report
 
-Generate using `references/verification-template.md`, BLUF: verdict and summary first, evidence after. Fill the Verdict table's `Code review` row from Phase 3: a later session's condensed PR comment quotes the Verdict table.
+Generate using `references/verification-template.md`, BLUF: verdict and summary first, evidence after. Fill the Verdict table's `Code review` row from Phase 3 and its `Reuse` row from the names in `tasks.md`: a later session's condensed PR comment quotes the Verdict table.
 
 Save to: `specs/_plans/<plan-name>/verification-report.md`
 

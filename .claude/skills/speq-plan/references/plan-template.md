@@ -62,6 +62,16 @@ Required: Identify obsolete code to remove
 | Test | `<path>` | Tests removed feature |
 | Module | `<path>` | No longer used |
 
+## Adjacent Code
+
+Required: decisions about existing code the change generalizes, refactors, or splits into a `refactor-` plan, or "None". Only decisions that change scope or design. Unrelated cleanups go under Follow-ups.
+
+| Decision | Location | Reason |
+|----------|----------|--------|
+| Generalize / Refactor / Split | `<path>` | <the duplication removed, or the workaround avoided> |
+
+Follow-ups: <unrelated cleanups found, or none>
+
 ## Verification
 
 <!--

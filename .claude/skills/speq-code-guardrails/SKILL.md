@@ -10,6 +10,7 @@ description: "TDD cycle and the code rules speq holds stricter than the usual de
 - **Test first.** No production code without a failing test. Before you change untested code, add a test that captures its current behavior.
 - **Evidence.** No claim without evidence: run the command, show the output, then claim.
 - **Dependencies.** No new dependency until the standard library and the installed dependencies are ruled out.
+- **Reuse.** Before you write a new function, helper, or test fixture, search the repo for one that does the same job. Reuse or extend it instead of adding a near-copy.
 
 ## TDD Cycle
 

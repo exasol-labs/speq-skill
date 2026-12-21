@@ -6,6 +6,7 @@
 |--------|---------|
 | **PASS / FAIL** | <one-line summary of outcome> |
 | Code review | <n> findings — <n> fixed |
+| Reuse | <none, or each existing function, helper, or test fixture reused or refactored> |
 
 | Check | Status |
 |-------|--------|
