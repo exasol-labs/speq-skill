@@ -45,7 +45,7 @@ The change exceeds the size limit when it needs a new feature spec or a new doma
 
 ### 4. Implement and Test
 
-1. Write the code and tests, TDD per `/speq-code-guardrails`. A fix starts with a test that reproduces the defect. A removal deletes the code and the tests that covered it.
+1. Write the code and tests, TDD per `/speq-code-guardrails`. A fix starts with a test that reproduces the defect. A removal deletes the code and the tests that covered it. Restructuring existing code beyond the patch's intent → stop and ask the user.
 2. Run the test suites and the lint command from `specs/mission.md § Commands`. Run them per `/speq-code-guardrails` § Running Suites. Every failure counts as caused by the patch. Red → fix and rerun. After 3 red runs of the same suite, stop and report the suite, its failing tests, and the log tail.
 
 ### 5. Review
@@ -80,6 +80,7 @@ Measure the whole change against `HEAD`, leaving out the patch folder, the versi
 Delete the patch folder `specs/_plans/<patch-name>/`. Then report:
 
 - the patch name, the changed files, and the number of review findings fixed
+- each existing function, helper, or test fixture reused or refactored, or none
 - each suite and the lint command with its result
 - the new ADR with its ADR rule-2 criterion and ADR search result, or none
 - the changed `specs/architecture.md` sections, or none

@@ -92,6 +92,9 @@ Write the artifacts in this order. Do not start a step before the previous one i
 6. **`plan.md` body.** Write every section of `references/plan-template.md`:
    - Context, Features (referencing the delta files), and Impact (breaking changes called out, or "None").
    - Dead Code Removal: existing code and tests the change or the new tests make redundant.
+   - Adjacent Code: for each new capability, run one targeted search by concept through a read-only sub-agent that returns paths and one-line summaries, not file contents. Do not read the code broadly. Record only the decisions that change scope or design: generalize shared code, refactor it so the new code fits, or split the refactor into its own `refactor-` plan. Leave small reuse choices to the implementer.
+     - A refactor is in scope when it removes duplication the change would otherwise add, or when the change would otherwise have to work around the existing code. List unrelated cleanups as follow-ups.
+     - In the row's Reason, name the existing test that covers the refactored code, or write `characterization test first` per `/speq-code-guardrails` Test first. A refactor that would outgrow the feature → ask the user whether to split it into its own `refactor-` plan. On a yes, add that plan to Context's `Follow-up plans` list.
    - Verification. Scenario Coverage maps each new or changed scenario to an integration test (file path + test name), one test per scenario by default. Manual Testing gives concrete commands against the built software and their expected output, one per feature. Checklist commands come from `specs/mission.md`.
 
 7. **Final validation**: `speq plan validate <plan-name>`.

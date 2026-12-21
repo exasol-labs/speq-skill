@@ -30,7 +30,7 @@ Tag every finding. Group findings by axis in the output.
 ### Intent fidelity: does the plan match what the user asked for?
 
 - `[INTENT_DRIFT]`: the plan reinterprets or substitutes a different problem than the one asked. *Quote the original request; quote the plan line that diverges.*
-- `[SCOPE_CREEP]`: work with no traceable user need: gold-plating, speculative flexibility, "while we're here" extras.
+- `[SCOPE_CREEP]`: work with no traceable user need: gold-plating, speculative flexibility, "while we're here" extras. A refactor that `plan.md`'s `## Adjacent Code` justifies is not scope creep.
 - `[INTENT_GAP]`: the request leaves a question open that the interview never asked and no direction covers (an edge case, an affected user or feature, a conflict, a compatibility effect). Fix: add a direction that names the gap and the plan's answer.
 - `[SCOPE_REDUCTION]`: part of the ask dropped, deferred, or reframed as out-of-scope without user agreement. A declared `Follow-up plans` list in `plan.md` from a split is agreed scope, not a reduction.
 
@@ -51,6 +51,7 @@ Tag every finding. Group findings by axis in the output.
 
 The `ADR: yes` directions in `intent.md` are the input surface for `[ADR_OVERPROMOTION]`: check each against the ADR rules in `adr-rules.md` in `/speq-formats`. `intent.md`, `plan.md`, and `architecture.md` (the delta, if present) are the input surface for `[ARCHITECTURE_DRIFT]`. The accepted ADRs (the ADR digest from `/speq-cli`, plus any fragment you open) are the input surface for `[ADR_CONFLICT]`.
 
+- `[DUPLICATES_EXISTING]`: the plan adds a capability that existing code already provides or could provide with a small change, and `## Adjacent Code` does not record it, or the section is missing. Spot-check its claims with your own targeted search by concept. Fix: add the decision to `## Adjacent Code`.
 - `[DESIGN_VIOLATION]`: a planned module, interface, or boundary breaks a `/speq-design-philosophy` principle; name the principle.
 - `[ADR_OVERPROMOTION]`: an `ADR: yes` direction that fails the ADR rules. Flag it when any of these holds: it names no rule-2 criterion; it states no ADR search result; the content is on the never-an-ADR list (rule 3), including implementation detail such as signatures, paths, or flags. Fix: drop the ADR token, or merge it into the direction it is a corollary of.
 - `[ARCHITECTURE_DRIFT]` (BLOCKER): the plan changes the architecture but the delta does not say so. Flag it when any of these holds: (1) an `ADR: yes` direction on rule-2 criterion 1, 2, or 3 names no `§ <section>`, or names a section the delta lacks; (2) `plan.md` states a component, boundary, interface, data flow, constraint, or external dependency that the delta lacks; (3) the delta breaks `architecture-delta-template.md` in `/speq-formats`. Fix: add or correct the delta block, or move the fact into the delta. Content in `plan.md` that only duplicates the delta is FINDINGS.
