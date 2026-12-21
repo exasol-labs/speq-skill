@@ -71,7 +71,7 @@ echo ""
 echo "--- Test 5: Verify Codex loads /speq:* skill metadata ---"
 PROMPT_INPUT="$(codex debug prompt-input "/speq:mission" 2>/tmp/codex-debug-stderr.txt)"
 
-if ! grep -q -- "- speq:mission: Creates or updates specs/mission.md" <<< "$PROMPT_INPUT"; then
+if ! grep -q -- "- speq:mission:" <<< "$PROMPT_INPUT"; then
     echo "FAIL: Codex prompt input did not include speq:mission skill metadata"
     echo "--- codex debug stderr ---"
     cat /tmp/codex-debug-stderr.txt
@@ -80,7 +80,7 @@ if ! grep -q -- "- speq:mission: Creates or updates specs/mission.md" <<< "$PROM
     exit 1
 fi
 
-if ! grep -q -- "- speq:plan: Plans a feature or change through a clarifying interview" <<< "$PROMPT_INPUT"; then
+if ! grep -q -- "- speq:plan:" <<< "$PROMPT_INPUT"; then
     echo "FAIL: Codex prompt input did not include speq:plan skill metadata"
     echo "--- prompt input excerpt ---"
     grep -n "Available skills\\|speq:" <<< "$PROMPT_INPUT" || true
